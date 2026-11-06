@@ -1,0 +1,11 @@
+{
+  "id": "q028_course_high_scores",
+  "title": "Course High Scores with Ties",
+  "difficulty": "medium",
+  "tags": [
+    "learning",
+    "ranking"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every student tied for the highest non-NULL score in each course. Omit courses with no graded enrollment. Order by course_id then student_id."
+}

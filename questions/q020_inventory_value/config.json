@@ -1,0 +1,11 @@
+{
+  "id": "q020_inventory_value",
+  "title": "Inventory Value by Category",
+  "difficulty": "medium",
+  "tags": [
+    "inventory",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "For every category sum each product's stock multiplied by its current price. Products with no movements contribute zero. Do not round intermediate values. Order by category."
+}

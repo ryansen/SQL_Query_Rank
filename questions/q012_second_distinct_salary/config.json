@@ -1,0 +1,11 @@
+{
+  "id": "q012_second_distinct_salary",
+  "title": "Second Distinct Salary",
+  "difficulty": "medium",
+  "tags": [
+    "employees",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return each department's second-highest distinct salary. Tied salaries occupy one rank. Omit departments with fewer than two distinct salaries. Order by department_id."
+}

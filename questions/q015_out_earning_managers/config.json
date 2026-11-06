@@ -1,0 +1,11 @@
+{
+  "id": "q015_out_earning_managers",
+  "title": "Employees Earning More Than Their Manager",
+  "difficulty": "easy",
+  "tags": [
+    "employees",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Find employees whose salary is strictly higher than their direct manager's. Exclude employees without a manager. Return employee_id and manager_id, ordered by employee_id."
+}

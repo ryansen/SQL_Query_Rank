@@ -1,0 +1,1 @@
+SELECT c.id AS customer_id, p.id AS purchase_id, p.purchased_on, p.amount FROM customers c CROSS JOIN LATERAL (SELECT id, purchased_on, amount FROM purchases WHERE customer_id = c.id ORDER BY purchased_on DESC, id DESC LIMIT 1) p ORDER BY c.id;

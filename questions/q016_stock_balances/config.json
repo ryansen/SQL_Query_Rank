@@ -1,0 +1,11 @@
+{
+  "id": "q016_stock_balances",
+  "title": "Current Stock per Product",
+  "difficulty": "easy",
+  "tags": [
+    "inventory",
+    "ranking"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every product's stock as the sum of movement quantities. Negative movements are withdrawals. Products without movements have stock 0. Order by product_id."
+}

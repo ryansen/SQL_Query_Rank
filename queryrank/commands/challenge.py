@@ -20,6 +20,7 @@ from queryrank.core import reporter
 from queryrank.core.questions import list_questions, get_question
 from queryrank.core.profile import UserProfile
 from queryrank.core.db import get_connection
+from queryrank.core.analytics import track
 
 app = typer.Typer(help="Browse and start SQL challenges.")
 console = Console()
@@ -116,6 +117,7 @@ def start(
         console.print(f"[green]✓[/] Reference saved to [bold]{context_path.name}[/]")
 
     # Open editor
+    track("challenge_started", question_id)
     _open_editor(answer_path, editor, extra_paths=[context_path] if context_window else [])
     console.print(
         f"\nWhen done, run:\n"

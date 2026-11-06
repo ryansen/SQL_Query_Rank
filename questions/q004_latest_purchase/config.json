@@ -1,0 +1,10 @@
+{
+  "id": "q004_latest_purchase",
+  "title": "Latest Purchase per Customer",
+  "difficulty": "medium",
+  "tags": [
+    "window-functions",
+    "ranking"
+  ],
+  "description": "Return the latest purchase for each customer who has purchases. Break purchase-date ties by the highest purchase id. Output customer_id, purchase_id, purchased_on, amount, ordered by customer_id ascending."
+}

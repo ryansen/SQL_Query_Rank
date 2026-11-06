@@ -1,0 +1,11 @@
+{
+  "id": "q025_resolution_rate",
+  "title": "Team Resolution Percentage",
+  "difficulty": "medium",
+  "tags": [
+    "support",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every team's resolved-ticket percentage among all its tickets. A resolved ticket has non-NULL resolved_at. Teams without tickets return 0.00. Multiply by 100 and round the final percentage to 2 decimals. Order by team_id."
+}

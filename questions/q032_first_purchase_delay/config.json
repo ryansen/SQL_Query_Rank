@@ -1,0 +1,11 @@
+{
+  "id": "q032_first_purchase_delay",
+  "title": "Days Until First Purchase",
+  "difficulty": "medium",
+  "tags": [
+    "activity",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "For users with a purchase event, return calendar days from signed_up_on to the first purchase date. Same-day purchases have days_to_purchase 0. Ignore other event types. Order by user_id."
+}

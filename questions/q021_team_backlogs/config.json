@@ -1,0 +1,11 @@
+{
+  "id": "q021_team_backlogs",
+  "title": "Open Ticket Backlog",
+  "difficulty": "easy",
+  "tags": [
+    "support",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every team's count of unresolved tickets (resolved_at IS NULL). Teams with no tickets must return 0. Order by team_id."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "q009_regional_revenue_leaders",
+  "title": "Regional Revenue Leaders",
+  "difficulty": "hard",
+  "tags": [
+    "sales",
+    "ranking"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Find every customer tied for the highest paid revenue within each region. A customer may qualify in several regions. Include regions with paid orders only. Order by region, customer_id."
+}

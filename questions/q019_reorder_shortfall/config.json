@@ -1,0 +1,11 @@
+{
+  "id": "q019_reorder_shortfall",
+  "title": "Reorder Shortfall",
+  "difficulty": "medium",
+  "tags": [
+    "inventory",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return products whose stock is strictly below reorder_level. Stock is the sum of movements or zero if absent. needed_units equals reorder_level minus stock. Products exactly at the threshold are excluded. Order by product_id."
+}

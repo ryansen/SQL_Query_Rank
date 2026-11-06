@@ -1,5 +1,116 @@
 # QueryRank
 
+## Publish on GitHub Pages
+
+The Pages build runs PostgreSQL in the visitor's browser using PGlite. It needs
+no API key, database password, Python server, or Docker container. Drafts and
+usage metrics remain in that browser; there is no shared visitor dashboard.
+
+1. Open this repository on GitHub, then **Settings > Pages**.
+2. Under **Build and deployment > Source**, select **GitHub Actions**.
+3. Push the reviewed project changes to `main`, or run **Secure GitHub Pages deployment**
+   from the **Actions** tab. The workflow builds, tests, scans, and deploys `dist/`.
+4. Once the deployment succeeds, open `https://ryansen.github.io/SQL_Query_Rank/`.
+
+No repository secret needs to be added. GitHub provides its short-lived deployment
+token automatically with the limited permissions declared in the workflow.
+Do not put API keys into JavaScript, workflow files, GitHub Pages settings, or `dist/`.
+All published browser assets and reference solutions are public.
+
+The hosted catalog excludes unfinished TODO scaffolds. Currently 34 challenges
+are ready; `q003_late_shipments` is still a scaffold. Browser scores normalize
+correctness, runtime, and plan measures to 100; Python SQL linting remains available
+in the local app. Browser timings depend on the visitor's device.
+
+### Build and preview locally
+
+With your Python environment activated and Node.js 22+ installed:
+
+```bash
+npm ci --ignore-scripts
+npm run build:pages
+python scripts/check_secrets.py --directory dist
+npm run test:pages
+python scripts/preview_pages.py
+```
+
+Open `http://127.0.0.1:8767/SQL_Query_Rank/` for the static Pages preview.
+Only trusted repository schema/data generators are executed during the build.
+No `.env`, personal answer files, local analytics, or database files are copied.
+The build rejects unexpected files in the public artifact.
+
+### Checks before committing or pushing
+
+```bash
+git config core.hooksPath .githooks
+python scripts/check_secrets.py --history
+```
+
+The tracked hooks check staged content before commit and the worktree, index,
+and reachable Git history before push. They report file paths and rule names,
+never matching credential values. Hooks must be enabled again after a fresh clone.
+On Unix, also run `chmod +x .githooks/pre-commit .githooks/pre-push`.
+GitHub Actions repeats scans of source/history and the public artifact before
+deployment. Environment files, private keys, credential files, and local databases
+are ignored. The scanner blocks known key formats and likely credential literals;
+it cannot prove that arbitrary business data or every possible secret is safe.
+
+In GitHub's repository security settings, enable secret scanning and push
+protection when available. If a credential was ever committed, revoke/rotate it;
+adding it to `.gitignore` does not remove it from earlier commits.
+
+The catalog now includes **35 challenges**, including 30 additional exercises in
+sales, salary analysis, inventory, support, learning, and user activity. Each new
+exercise includes three reference SQL approaches and deterministic datasets.
+See [the practice pack catalog](questions/PRACTICE_PACK.md) for the complete list
+and PostgreSQL validation instructions. Reload the browser app to load new questions.
+
+## Browser App
+
+Launch the graphical workspace from your activated project environment:
+
+```bash
+queryrank web
+```
+
+Open http://127.0.0.1:8766. Choose a challenge, keep its question or schema next
+to your SQL editor, and select **Test query**. Results include correctness,
+scores, benchmark comparisons, output rows, execution-plan observations, and lint.
+The **Analytics** tab shows your local completion funnel and return usage.
+Draft answers are saved in this browser. Reference solutions have their own tab.
+
+PostgreSQL is required for evaluation (`docker compose up -d`); browsing challenges
+and editing drafts work while it is offline. Evaluations use temporary schemas,
+read-only query transactions and a 30-second statement timeout. This is a local
+single-user application, bound to loopback, not a public SQL hosting service.
+Use `queryrank web --port 8767` when the default port is occupied.
+
+## Usage Metrics and New Practice
+
+Run `queryrank metrics` for the local usage dashboard, or `queryrank metrics --json`
+for aggregate JSON. Events track challenge starts, submissions, displayed feedback,
+and correct submissions (completion). Repeated attempts count once per anonymous
+local installation and challenge in the funnel. Completion rate is completed
+starters divided by starters. Return usage means activity on multiple UTC dates.
+Unfinished stages show where users have stopped so far; they are not proof of abandonment.
+
+Events stay in `~/.queryrank/events.sqlite3` (or `QUERYRANK_HOME`). No SQL text,
+API keys, answer paths, or usernames are recorded or uploaded. Set
+`QUERYRANK_TRACKING=0` to disable tracking. This dashboard covers the local
+installation; collecting metrics across real users requires a separate shared service.
+
+Two additional challenges include three alternative reference solutions each:
+
+```bash
+queryrank start q004_latest_purchase
+queryrank start q005_inactive_customers
+```
+
+Latest Purchase compares window ranking, PostgreSQL DISTINCT ON, and indexed
+lateral lookup. Customers Without Purchases compares NOT EXISTS, LEFT JOIN,
+and EXCEPT. Seeded small/medium/large datasets include inactive customers,
+duplicate names, tied dates, and zero-value purchases.
+
 ## Usage
 
 QueryRank is a PostgreSQL-based SQL practice and query evaluation CLI. It helps you practice SQL interview questions by checking whether your query is correct and ranking how efficient it is compared to multiple reference solutions.

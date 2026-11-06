@@ -1,0 +1,11 @@
+{
+  "id": "q006_regional_paid_revenue",
+  "title": "Paid Revenue by Region",
+  "difficulty": "easy",
+  "tags": [
+    "sales",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Sum only paid orders for each region having at least one paid order. Zero amounts count; refunded and pending orders do not. Order by total_revenue descending, then region ascending."
+}

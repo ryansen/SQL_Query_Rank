@@ -16,6 +16,7 @@ from queryrank.core.benchmark import benchmark_query, benchmark_references
 from queryrank.core.linter import lint_query
 from queryrank.core.scoring import QueryScore, rank_solutions
 from queryrank.core import reporter
+from queryrank.core.analytics import track
 
 app = typer.Typer(help="Submit and evaluate SQL answers.")
 console = Console()
@@ -41,6 +42,7 @@ def submit(
     _require_profile()
     q = _require_question(question_id)
     user_sql = _read_sql(answer_file)
+    track("query_submitted", question_id)
 
     console.print(f"\n[bold cyan]Evaluating[/] [bold]{q.config.title}[/]…\n")
 
@@ -92,6 +94,9 @@ def submit(
     reporter.print_performance_analysis(plan)
     reporter.print_lint_warnings(warnings)
     reporter.print_score_card(score)
+    track("feedback_viewed", question_id)
+    if is_correct:
+        track("challenge_completed", question_id)
     _print_submit_suggestions(question_id, answer_file, size, runs, is_correct, score.rank)
 
     # 11. Persist to profile

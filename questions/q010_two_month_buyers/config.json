@@ -1,0 +1,11 @@
+{
+  "id": "q010_two_month_buyers",
+  "title": "Customers Buying in Both Months",
+  "difficulty": "medium",
+  "tags": [
+    "sales",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return customer IDs with at least one paid order in January 2024 AND at least one in February 2024. Use half-open month boundaries. Return each ID once, ascending."
+}

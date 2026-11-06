@@ -1,0 +1,38 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert = require('node:assert/strict');
+(async () => {
+  const browser = await chromium.launch({headless:true, channel:process.env.BROWSER_CHANNEL || 'msedge'});
+  const page = await browser.newPage({viewport:{width:1440,height:1000}});
+  const errors=[];
+  page.on('pageerror', e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8766');
+  await page.locator('#title').filter({hasText:'Top Customers by Revenue'}).waitFor();
+  await page.getByRole('button',{name:'Schema',exact:true}).click();
+  assert.match(await page.locator('#referenceBody').innerText(), /CREATE TABLE customers/);
+  await page.locator('#sql').fill('SELECT 1;');
+  await page.reload();
+  await page.locator('#title').filter({hasText:'Top Customers by Revenue'}).waitFor();
+  assert.equal(await page.locator('#sql').inputValue(), 'SELECT 1;');
+  await page.getByRole('button',{name:'Test query',exact:true}).click();
+  await page.locator('#error:not([hidden])').waitFor({timeout:45000});
+  assert.match(await page.locator('#error').innerText(), /PostgreSQL/);
+  await page.screenshot({path:'web-desktop.png',fullPage:true});
+  // Exercise success rendering independently of a running PostgreSQL service.
+  await page.route('**/api/evaluate', route=>route.fulfill({json:{correct:true,reason:'Results match',rows:[{customer_name:'Example',total_revenue:'100.00',order_count:1}],row_count:1,median_ms:1.2,references:{solution_join:1.4},rank:1,total:2,score:94,grade:'S',plan:['Execution: 1.2 ms'],analysis:['No obvious plan red flags.'],lint:[]}}));
+  await page.getByRole('button',{name:'Test query',exact:true}).click();
+  await page.getByText('Passed',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Output',exact:true}).click();
+  await page.getByRole('cell',{name:'Example',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Plan & lint',exact:true}).click();
+  await page.getByRole('heading',{name:'Execution plan'}).waitFor();
+  await page.getByRole('button',{name:'Analytics',exact:true}).click();
+  await page.getByRole('heading',{name:'Challenge funnel'}).waitFor();
+  await page.screenshot({path:'web-analytics.png',fullPage:true});
+  await page.getByRole('button',{name:'Practice',exact:true}).click();
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:'web-mobile.png',fullPage:true});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.deepEqual(errors,[]);
+  console.log('Browser checks passed: schema, draft persistence, evaluation error, analytics, mobile overflow.');
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});

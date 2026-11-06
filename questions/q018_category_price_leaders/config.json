@@ -1,0 +1,11 @@
+{
+  "id": "q018_category_price_leaders",
+  "title": "Most Expensive Products per Category",
+  "difficulty": "medium",
+  "tags": [
+    "inventory",
+    "ranking"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every product tied for the highest price in its category. Return category, product_id, price, ordered by category then product_id."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "q030_multi_course_students",
+  "title": "Students Taking Multiple Courses",
+  "difficulty": "easy",
+  "tags": [
+    "learning",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return students enrolled in at least two distinct courses, regardless of whether scores are graded. Output student_id and course_count, ordered by course_count descending then student_id."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "q024_ticket_calendar",
+  "title": "Ticket Counts Including Quiet Days",
+  "difficulty": "medium",
+  "tags": [
+    "support",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every date from 2024-01-01 through 2024-01-05 inclusive with the number of tickets opened that day, across all teams. Include zero days. Output opened_on as DATE, ordered ascending."
+}

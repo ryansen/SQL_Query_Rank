@@ -1,0 +1,11 @@
+{
+  "id": "q026_passed_every_enrollment",
+  "title": "Passed Every Enrolled Course",
+  "difficulty": "medium",
+  "tags": [
+    "learning",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return students enrolled in at least one course who scored at least 60 in every enrollment. NULL means ungraded and prevents qualification. Students without enrollments do not qualify. Order by student_id."
+}

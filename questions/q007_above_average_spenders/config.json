@@ -1,0 +1,11 @@
+{
+  "id": "q007_above_average_spenders",
+  "title": "Above-Average Customer Spending",
+  "difficulty": "medium",
+  "tags": [
+    "sales",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Find customers whose paid-order total is strictly above the average paid total among customers with at least one paid order. Include zero-spend paid customers in the average; exclude customers without paid orders. Order by customer_id."
+}

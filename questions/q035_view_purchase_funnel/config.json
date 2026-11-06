@@ -1,0 +1,11 @@
+{
+  "id": "q035_view_purchase_funnel",
+  "title": "Viewed Before Purchasing",
+  "difficulty": "hard",
+  "tags": [
+    "activity",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return users with a view event followed strictly later by a purchase event. Events at the same timestamp do not qualify as ordered. A purchase before the first view does not qualify unless another purchase follows a view. Return each user once, ordered by user_id."
+}

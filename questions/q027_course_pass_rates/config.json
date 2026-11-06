@@ -1,0 +1,11 @@
+{
+  "id": "q027_course_pass_rates",
+  "title": "Course Pass Rates",
+  "difficulty": "medium",
+  "tags": [
+    "learning",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every course's pass percentage, where score >=60 passes and NULL is ungraded and counts as not passed. Denominator is all enrollments in the course. Empty courses have 0.00 percent. Round the final percentage to 2 decimals. Order by course_id."
+}

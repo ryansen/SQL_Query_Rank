@@ -1,0 +1,11 @@
+{
+  "id": "q008_running_daily_revenue",
+  "title": "Running Paid Revenue",
+  "difficulty": "medium",
+  "tags": [
+    "sales",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return each date with paid orders, its paid revenue, and cumulative paid revenue through that date. Aggregate same-day orders before accumulating. Do not fill missing dates. Order by ordered_on."
+}

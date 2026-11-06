@@ -1,0 +1,11 @@
+{
+  "id": "q013_managers_direct_reports",
+  "title": "Managers with Multiple Direct Reports",
+  "difficulty": "easy",
+  "tags": [
+    "employees",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return managers with at least two direct reports and count those reports. Count only one reporting level, including reports in other departments. Order by report_count descending, then manager_id."
+}

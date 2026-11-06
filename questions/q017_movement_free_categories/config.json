@@ -1,0 +1,11 @@
+{
+  "id": "q017_movement_free_categories",
+  "title": "Categories with an Unmoved Product",
+  "difficulty": "medium",
+  "tags": [
+    "inventory",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return each category containing at least one product with no movement rows. A zero-quantity movement still counts as a movement. Return categories once, ordered alphabetically."
+}

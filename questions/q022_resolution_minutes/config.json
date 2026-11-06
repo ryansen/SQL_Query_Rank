@@ -1,0 +1,11 @@
+{
+  "id": "q022_resolution_minutes",
+  "title": "Average Resolution Time",
+  "difficulty": "medium",
+  "tags": [
+    "support",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return teams with resolved tickets and the average elapsed minutes from opened_at to resolved_at. Ignore unresolved tickets; include zero-minute resolutions. Round only the final mean to 2 decimal places. Order by team_id."
+}

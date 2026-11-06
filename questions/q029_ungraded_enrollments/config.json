@@ -1,0 +1,11 @@
+{
+  "id": "q029_ungraded_enrollments",
+  "title": "Ungraded Work per Student",
+  "difficulty": "easy",
+  "tags": [
+    "learning",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every student with the number of enrollments still ungraded (score IS NULL). Students without enrollments must have 0, not 1. Order by student_id."
+}

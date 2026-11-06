@@ -1,0 +1,1 @@
+SELECT customer_id, id AS purchase_id, purchased_on, amount FROM (SELECT p.*, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY purchased_on DESC, id DESC) AS rn FROM purchases p) ranked WHERE rn = 1 ORDER BY customer_id;

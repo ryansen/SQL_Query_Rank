@@ -1,0 +1,11 @@
+{
+  "id": "q023_overdue_urgent_tickets",
+  "title": "Urgent Tickets Past the Deadline",
+  "difficulty": "easy",
+  "tags": [
+    "support",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "As of 2024-01-04 00:00:00, return unresolved high-priority tickets opened strictly more than 24 hours earlier. A ticket opened exactly 24 hours earlier is excluded. Order by opened_at then ticket_id."
+}

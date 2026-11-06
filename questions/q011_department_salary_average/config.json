@@ -1,0 +1,11 @@
+{
+  "id": "q011_department_salary_average",
+  "title": "Above the Department Average",
+  "difficulty": "medium",
+  "tags": [
+    "employees",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return employees whose salary is strictly greater than their own department's mean salary. Managers are included in that mean. Order by employee_id."
+}

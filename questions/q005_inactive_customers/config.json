@@ -1,0 +1,10 @@
+{
+  "id": "q005_inactive_customers",
+  "title": "Customers Without Purchases",
+  "difficulty": "medium",
+  "tags": [
+    "anti-joins",
+    "nulls"
+  ],
+  "description": "Return customers with no purchases. Output customer_id and customer_name, ordered by customer_id ascending. Customers with a zero-value purchase are active and must be excluded."
+}

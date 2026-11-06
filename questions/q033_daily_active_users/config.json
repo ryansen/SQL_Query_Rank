@@ -1,0 +1,11 @@
+{
+  "id": "q033_daily_active_users",
+  "title": "Daily Active Users",
+  "difficulty": "easy",
+  "tags": [
+    "activity",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "For each date with at least one event, return the count of distinct active users. Any event type counts. Duplicate events and multiple event types for the same user on a date count once. Order by activity_date."
+}

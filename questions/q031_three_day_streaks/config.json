@@ -1,0 +1,12 @@
+{
+  "id": "q031_three_day_streaks",
+  "title": "Users with a Three-Day Activity Streak",
+  "difficulty": "hard",
+  "tags": [
+    "activity",
+    "aggregation",
+    "dates"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return user IDs active on any three consecutive calendar dates. Any event counts; duplicate events on one date count as one active day. Return each qualifying user once, ascending."
+}

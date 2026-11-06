@@ -1,0 +1,11 @@
+{
+  "id": "q014_department_payroll",
+  "title": "Department Payroll Including Empty Teams",
+  "difficulty": "easy",
+  "tags": [
+    "employees",
+    "aggregation"
+  ],
+  "default_dataset_size": "medium",
+  "description": "Return every department's employee count and total salary. Empty departments must have employee_count 0 and total_salary 0. Order by department_id."
+}

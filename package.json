@@ -1,0 +1,15 @@
+{
+  "name": "queryrank-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:pages": "python scripts/build_pages.py && node scripts/build_pages.mjs",
+    "test:pages": "node tests/check_pages.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.15"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
