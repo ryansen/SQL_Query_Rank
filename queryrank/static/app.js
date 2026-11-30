@@ -79,6 +79,7 @@ async function submit() {
     finally { button.disabled=false; button.innerHTML='<span aria-hidden="true">&#9654;</span> Test query'; }
 }
 async function showMetrics() {
+    showView('analytics');
     $('practice').hidden=true; $('analytics').hidden=false; $('practiceNav').classList.remove('active'); $('metricsNav').classList.add('active');
     $('metricBody').textContent='Loading activity...';
     try {
@@ -86,7 +87,90 @@ async function showMetrics() {
         $('metricBody').innerHTML=`<div class="metric-stats"><div class="stat"><label>Challenge starts</label><strong>${starts}</strong></div><div class="stat"><label>Completed</label><strong class="success">${completed}</strong></div><div class="stat"><label>Return usage</label><strong>${d.users?Math.round(d.returning_users/d.users*100):0}%</strong></div></div><h2>Challenge funnel</h2><div class="metric-table">`+(d.challenges.length?table(d.challenges.map(c=>({Challenge:questions.find(q=>q.id===c.challenge)?.title||c.challenge,Started:c.started,Submitted:c.submitted,Feedback:c.feedback,Completed:c.completed,'Completion rate':c.completion_rate.toFixed(0)+'%','No submission':c.before_submit,'No feedback':c.before_feedback,'Not completed':c.before_completion}))):'<p class="metric-empty">No activity yet. Open a challenge to start your first session.</p>')+'</div><p class="muted">Unique local users per challenge. Return usage counts activity on different UTC dates. Feedback means displayed; unfinished stages may still be in progress.</p>';
     } catch(e) { $('metricBody').textContent=e.message; }
 }
-$('practiceNav').onclick=()=>{$('practice').hidden=false;$('analytics').hidden=true;$('practiceNav').classList.add('active');$('metricsNav').classList.remove('active');};
+function showView(view) {
+    for (const [id, button] of [['practice','practiceNav'],['analytics','metricsNav'],['lessons','lessonsNav']]) {
+        $(id).hidden=id!==view;
+        $(button).classList.toggle('active',id===view);
+        $(button).setAttribute('aria-current',id===view?'page':'false');
+    }
+}
+const lessons = [
+    ['Window partitions', 'PARTITION BY defines independent groups for a window calculation while preserving individual rows. GROUP BY instead collapses rows into groups. Without PARTITION BY, the whole result is one partition.',
+`WITH sales(region, amount) AS (VALUES ('West', 10), ('West', 30), ('East', 20))
+SELECT region, amount,
+       SUM(amount) OVER (PARTITION BY region) AS region_total
+FROM sales ORDER BY region, amount;`,
+    'East has total 20; both West rows have total 40. Adding ORDER BY inside OVER changes the default window frame and can turn a total into a running calculation.', 'How many rows does this query return?', 'Three. Window functions annotate rows; they do not collapse them.'],
+    ['Ranking and top N', 'ROW_NUMBER assigns distinct positions. RANK leaves gaps after ties; DENSE_RANK does not. Use ROW_NUMBER with a unique tie-breaker for exactly N rows per group, or DENSE_RANK for the top N distinct values including ties.',
+`WITH scores(id, points) AS (VALUES (1, 90), (2, 90), (3, 80))
+SELECT id, points,
+       ROW_NUMBER() OVER (ORDER BY points DESC, id) AS position,
+       RANK() OVER (ORDER BY points DESC) AS rank,
+       DENSE_RANK() OVER (ORDER BY points DESC) AS dense_rank
+FROM scores ORDER BY position;`,
+    'The rank columns are 1,1,3 and 1,1,2. Filter a window result in an outer query or CTE, not in WHERE at the same query level.', 'Why not include id in DENSE_RANK ordering here?', 'It would break the points ties, assigning a different rank to each row.'],
+    ['Running totals and frames', 'A window frame selects rows within a partition. Specify ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW for a row-by-row running total, using deterministic ordering.',
+`WITH sales(id, amount) AS (VALUES (1, 10), (2, 30), (3, 20))
+SELECT id, SUM(amount) OVER (
+    ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+) AS running_total FROM sales ORDER BY id;`,
+    'Totals are 10,40,60. The default frame with ORDER BY includes peers with equal ordering values, so repeated dates can share a total. Use ROWS BETWEEN 2 PRECEDING AND CURRENT ROW for up to three rows, not necessarily three calendar days.', 'Does a three-row average mean a three-day average?', 'No. Missing dates and multiple rows per date change the meaning. Aggregate to daily grain and account for missing days first.'],
+    ['Joins and row multiplication', 'A LEFT JOIN preserves unmatched left rows. A one-to-many match produces multiple rows, so decide the output grain before joining. Aggregate each child table first when joining multiple one-to-many relationships.',
+`WITH customers(id) AS (VALUES (1), (2)),
+orders(customer_id, amount) AS (VALUES (1, 10), (1, 20))
+SELECT c.id, COUNT(o.customer_id) AS order_count,
+       COALESCE(SUM(o.amount), 0) AS revenue
+FROM customers c LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id ORDER BY c.id;`,
+    'Customer 1 has two orders and revenue 30; customer 2 has zero orders and revenue 0. COUNT(*) would count the unmatched placeholder row. Filtering right-side values in WHERE can remove unmatched rows.', 'Where should a paid-order filter go to keep every customer?', 'In the JOIN ON condition, or inside a prefiltered orders CTE, so customers without paid orders remain.'],
+    ['Aggregation and HAVING', 'WHERE filters source rows before grouping. HAVING filters groups after aggregation. State whether the task counts rows, non-NULL values, or distinct entities.',
+`WITH orders(customer_id, amount) AS (VALUES (1, 10), (1, 20), (2, 5))
+SELECT customer_id, SUM(amount) AS revenue
+FROM orders WHERE amount > 0
+GROUP BY customer_id HAVING SUM(amount) >= 25
+ORDER BY revenue DESC, customer_id;`,
+    'Only customer 1 qualifies, with revenue 30. AVG ignores NULL, and integer division truncates in PostgreSQL: cast to numeric before calculating ratios.', 'How do you calculate a ratio without division by zero?', 'Cast the numerator to numeric and divide by NULLIF(denominator, 0). Decide explicitly whether an undefined ratio should stay NULL.'],
+    ['NULL and anti-joins', 'NULL represents an unknown or missing value. Use IS NULL, not = NULL. NOT EXISTS is useful for finding entities with no matching rows and avoids the NULL trap in NOT IN.',
+`WITH customers(id) AS (VALUES (1), (2)),
+orders(customer_id) AS (VALUES (1), (NULL::integer))
+SELECT c.id FROM customers c
+WHERE NOT EXISTS (
+    SELECT 1 FROM orders o WHERE o.customer_id = c.id
+) ORDER BY c.id;`,
+    'This returns customer 2. Using NOT IN against these orders would return no rows because the NULL makes the nonmatching comparison unknown.', 'Does COUNT(column) include NULL values?', 'No. COUNT(*) counts rows; COUNT(column) counts only non-NULL values.'],
+    ['CTEs and previous-row comparisons', 'CTEs name intermediate results and make the grain of each step explicit. LAG accesses an earlier row in the window ordering. It does not automatically mean the previous calendar month.',
+`WITH monthly(month, revenue) AS (
+    VALUES (DATE '2025-01-01', 100), (DATE '2025-02-01', 120)
+), compared AS (
+    SELECT month, revenue,
+           LAG(revenue) OVER (ORDER BY month) AS previous
+    FROM monthly
+)
+SELECT month, revenue,
+       ROUND(100.0 * (revenue - previous) / NULLIF(previous, 0), 2) AS growth_pct
+FROM compared ORDER BY month;`,
+    'January growth is NULL and February growth is 20%. For multiple products, partition by product. Fill missing months if the question requires consecutive calendar comparisons.', 'Does writing a CTE guarantee a faster query?', 'No. It improves structure; performance depends on the plan, data, and whether PostgreSQL inlines or materializes it.'],
+    ['Dates, indexes, and execution plans', 'Use half-open time ranges: include the start and exclude the next boundary. This handles time-of-day values cleanly and avoids guessing the final instant of a day.',
+`WITH events(created_at) AS (
+    VALUES (TIMESTAMP '2025-01-31 23:59:59'),
+           (TIMESTAMP '2025-02-01 00:00:00')
+)
+SELECT created_at FROM events
+WHERE created_at >= TIMESTAMP '2025-01-01'
+  AND created_at < TIMESTAMP '2025-02-01'
+ORDER BY created_at;`,
+    'Only the January row qualifies. On a real indexed table, a direct range can use an index more readily than wrapping the column in a function. Index use is not guaranteed or always faster. EXPLAIN ANALYZE executes the query; compare actual rows, loops, estimates, and sort spills on representative data.', 'What should you clarify when a question asks for a day of events?', 'The business timezone, timestamp type, and whether boundaries are inclusive. Convert boundaries consistently rather than assuming UTC or the session timezone.']
+];
+const lessonsNav=document.createElement('button'); lessonsNav.id='lessonsNav'; lessonsNav.textContent='Lessons'; $('metricsNav').after(lessonsNav);
+function renderLesson(index) {
+    const [title, explanation, sql, pitfalls, question, answer]=lessons[index];
+    $('lessonList').innerHTML=lessons.map((l,i)=>`<button data-lesson="${i}" class="${i===index?'active':''}" aria-current="${i===index?'page':'false'}">${i+1}. ${esc(l[0])}</button>`).join('');
+    $('lessonBody').innerHTML=`<h2>${esc(title)}</h2><p>${esc(explanation)}</p><h3>PostgreSQL example</h3><pre><code>${esc(sql)}</code></pre><h3>Interview details</h3><p>${esc(pitfalls)}</p><h3>Check your understanding</h3><p>${esc(question)}</p><details><summary>Show answer</summary><p>${esc(answer)}</p></details>`;
+    $('lessonList').querySelectorAll('button').forEach(b=>b.onclick=()=>renderLesson(Number(b.dataset.lesson)));
+}
+renderLesson(0);
+lessonsNav.onclick=()=>showView('lessons');
+$('practiceNav').onclick=()=>showView('practice');
 $('metricsNav').onclick=showMetrics; $('search').oninput=renderList; $('difficulty').onchange=renderList; $('submit').onclick=submit;
 $('sql').oninput=saveDraft;
 $('sql').onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,a=t.selectionStart,b=t.selectionEnd;t.setRangeText('    ',a,b,'end');saveDraft();}};
